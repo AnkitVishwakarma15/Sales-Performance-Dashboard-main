@@ -2,12 +2,12 @@
 // Power Query (M) Scripts — Local Verified CSV Import (Path B Fallback)
 // Use when 64-bit Oracle ODAC is not yet installed on Windows.
 // Preserves exact column names & types expected by powerbi/measures.dax.
-// Replace pProjectRoot value with your local folder path (e.g., C:\Users\amarj\Desktop\hcl_project).
+// Replace pProjectRoot value with your local folder path (e.g., C:\path\to\Sales-Performance-Dashboard-main).
 // ============================================================================
 
 // --- Optional Parameter: pProjectRoot (Text parameter) ---
 // Create Manage Parameters -> New Parameter -> Name: pProjectRoot -> Type: Text
-// Current Value: C:\Users\amarj\Desktop\hcl_project
+// Current Value: C:\path\to\Sales-Performance-Dashboard-main
 
 // --- 1. VW_SALES_DETAIL (from data/processed/sales_clean.csv) ---
 let

@@ -1,6 +1,7 @@
 # Sales Performance & Business Intelligence Dashboard
 
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue.svg)](https://www.python.org/)
+[![Streamlit App](https://img.shields.io/badge/Streamlit-Live%20Demo-FF4B4B.svg)](https://sales-performance-dashboard-main-phaa54eu6emj9vgznppnja.streamlit.app/)
 [![Oracle Database](https://img.shields.io/badge/Oracle-26ai%20Free-red.svg)](https://www.oracle.com/database/free/)
 [![Power BI](https://img.shields.io/badge/Power%20BI-Optional%20Kit-yellow.svg)](powerbi/README_powerbi.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
@@ -11,8 +12,9 @@ An end-to-end retail and e-commerce analytics engineering project transforming `
 
 ---
 
-## 1. Repository & Primary Deliverable
+## 1. Live Dashboard Demo
 
+- **Live Web Application:** [Sales Performance & BI Dashboard (Streamlit Cloud)](https://sales-performance-dashboard-main-phaa54eu6emj9vgznppnja.streamlit.app/)
 - **GitHub Repository:** [AnkitVishwakarma15/Sales-Performance-Dashboard-main](https://github.com/AnkitVishwakarma15/Sales-Performance-Dashboard-main)
 - **Primary Deliverable:** The **Streamlit Web Dashboard** (`dashboard/app.py`) is the primary interactive deliverable for evaluation, demonstration, and cloud deployment. An optional **Power BI Build Kit** (`powerbi/`) is also included for reference; a compiled `.pbix` file is **not** required for project submission.
 
