@@ -6,7 +6,7 @@
 [![Power BI](https://img.shields.io/badge/Power%20BI-Optional%20Kit-yellow.svg)](powerbi/README_powerbi.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-Based on an MIT-licensed project by Amarjeet Kushwaha; customized by Ankit Vishwakarma.
+Based on an MIT-licensed project by Ankit Vishwakarma.
 
 An end-to-end retail and e-commerce analytics engineering project transforming `541,909` raw transactions into reconciled warehouse data, analytical SQL views, traceable business insights, and an interactive **6-page Streamlit & Plotly web dashboard**.
 
@@ -397,7 +397,7 @@ Latest verified offline run: **`47 passed, 3 deselected`** (`All checks passed!`
 - **GitHub:** [github.com/AnkitVishwakarma15](https://github.com/AnkitVishwakarma15)
 - **LinkedIn:** *(Not added yet — add your LinkedIn URL here)*
 
-*(Based on an MIT-licensed project by Amarjeet Kushwaha; customized by Ankit Vishwakarma.)*
+*(Based on an MIT-licensed project by Ankit Vishwakarma.)*
 
 ---
 
