@@ -1,0 +1,381 @@
+/* Custom Analytics Theme — Sales Performance Dashboard */
+/* Palette: Background #FAF7F2 | Sidebar #1F1B2E | Primary #7C3AED | Secondary #F97316 */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+html,
+body,
+[class*="css"],
+.stApp {
+    font-family: 'Poppins', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #272338;
+    background-color: #FAF7F2;
+}
+
+[data-testid="stAppViewContainer"] {
+    background-color: #FAF7F2;
+}
+
+[data-testid="stHeader"] {
+    background-color: rgba(250, 247, 242, 0.92);
+    border-bottom: 1px solid #E8E2DA;
+}
+
+/* Prevent duplicate Streamlit automatic multipage nav above custom sidebar radio */
+[data-testid="stSidebarNav"] {
+    display: none !important;
+}
+
+.block-container {
+    padding-top: 1.35rem;
+    padding-bottom: 2.2rem;
+    max-width: 1420px;
+}
+
+/* Sidebar Styling */
+[data-testid="stSidebar"] {
+    background-color: #1F1B2E;
+    border-right: 1px solid #161221;
+}
+
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] span,
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3 {
+    color: #FAF7F2;
+    font-family: 'Poppins', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+[data-testid="stSidebar"] .sidebar-brand {
+    padding: 0.35rem 0.25rem 0.95rem 0.25rem;
+    margin-bottom: 0.75rem;
+    border-bottom: 1px solid rgba(250, 247, 242, 0.14);
+}
+
+[data-testid="stSidebar"] .sidebar-title {
+    font-size: 1.12rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #FFFFFF;
+    margin: 0;
+}
+
+[data-testid="stSidebar"] .sidebar-subtitle {
+    font-size: 0.78rem;
+    color: #C9C3DE;
+    margin-top: 0.22rem;
+}
+
+[data-testid="stSidebar"] .sidebar-section-label {
+    font-size: 0.70rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #9E95B8;
+    margin: 1.0rem 0 0.4rem 0.2rem;
+}
+
+/* Radio Navigation inside Sidebar (rounded pill items with orange left accent) */
+[data-testid="stSidebar"] [role="radiogroup"] {
+    gap: 0.32rem;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label {
+    background-color: rgba(255, 255, 255, 0.03);
+    border-radius: 12px;
+    padding: 0.52rem 0.8rem;
+    border: 1px solid transparent;
+    border-left: 4px solid transparent;
+    transition: all 0.18s ease;
+    width: 100%;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label:hover {
+    background-color: rgba(124, 58, 237, 0.22);
+    border-color: rgba(167, 139, 250, 0.32);
+    border-left-color: #A78BFA;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label[data-checked="true"],
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {
+    background: linear-gradient(90deg, #7C3AED 0%, #6D28D9 100%);
+    border-color: rgba(167, 139, 250, 0.4);
+    border-left: 4px solid #F97316;
+    box-shadow: 0 6px 16px rgba(124, 58, 237, 0.32);
+    font-weight: 600;
+}
+
+/* Sidebar Inputs */
+[data-testid="stSidebar"] .stMultiSelect [data-baseweb="select"] > div,
+[data-testid="stSidebar"] .stDateInput [data-baseweb="input"] > div {
+    background-color: #2D2742;
+    border-color: rgba(250, 247, 242, 0.2);
+    color: #FFFFFF;
+    border-radius: 10px;
+}
+
+[data-testid="stSidebar"] .stDateInput input {
+    color: #FFFFFF;
+}
+
+[data-testid="stSidebar"] .stMultiSelect [data-baseweb="tag"] {
+    background-color: #7C3AED;
+    color: #FFFFFF;
+    border-radius: 8px;
+}
+
+[data-testid="stSidebar"] .stButton > button {
+    width: 100%;
+    background-color: #F97316;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    padding: 0.5rem 0.85rem;
+    box-shadow: 0 4px 12px rgba(249, 115, 22, 0.28);
+    transition: background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+[data-testid="stSidebar"] .stButton > button:hover {
+    background-color: #EA580C;
+    color: #FFFFFF;
+    box-shadow: 0 6px 16px rgba(234, 88, 12, 0.36);
+}
+
+/* Page Header Banner (rounded, left accent, soft shadow) */
+.page-header {
+    background: linear-gradient(135deg, #FFFFFF 0%, #FDFBF7 100%);
+    border: 1px solid #E8E2DA;
+    border-left: 5px solid #7C3AED;
+    border-radius: 16px;
+    padding: 1.15rem 1.4rem;
+    margin-bottom: 1.05rem;
+    box-shadow: 0 6px 20px rgba(31, 27, 46, 0.06);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.page-header-title {
+    font-size: clamp(1.22rem, 1.85vw, 1.5rem);
+    font-weight: 700;
+    color: #1F1B2E;
+    margin: 0;
+    line-height: 1.25;
+}
+
+.page-header-subtitle {
+    font-size: 0.86rem;
+    color: #6B657E;
+    margin: 0.25rem 0 0 0;
+}
+
+.header-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    align-items: center;
+}
+
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.3rem 0.72rem;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    border: 1px solid #E8E2DA;
+    background-color: #FAF7F2;
+    color: #272338;
+    white-space: nowrap;
+}
+
+.pill-oracle {
+    background-color: #F3EEFF;
+    border-color: #C4B5FD;
+    color: #5B21B6;
+}
+
+.pill-csv {
+    background-color: #FFF3EB;
+    border-color: #FDBA74;
+    color: #C2410C;
+}
+
+.pill-period {
+    background-color: #FAF7F2;
+    border-color: #E2DAD0;
+    color: #272338;
+}
+
+/* Responsive KPI Grid (rounder cards, soft shadows, left accent instead of top accent) */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 0.85rem;
+    margin-bottom: 1.05rem;
+    align-items: stretch;
+}
+
+.kpi-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E8E2DA;
+    border-left: 5px solid #7C3AED;
+    border-radius: 16px;
+    padding: 0.95rem 1.1rem;
+    box-shadow: 0 6px 20px rgba(31, 27, 46, 0.06);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-width: 0;
+}
+
+.kpi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(124, 58, 237, 0.12);
+    border-color: #D9CFF5;
+}
+
+.kpi-card.accent-secondary {
+    border-left-color: #F97316;
+}
+
+.kpi-card.accent-navy {
+    border-left-color: #1F1B2E;
+}
+
+.kpi-label {
+    font-size: 0.71rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #6B657E;
+    margin-bottom: 0.3rem;
+}
+
+.kpi-value {
+    font-size: clamp(1.1rem, 1.38vw, 1.4rem);
+    font-weight: 700;
+    color: #1F1B2E;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.kpi-sub {
+    font-size: 0.74rem;
+    color: #6B657E;
+    margin-top: 0.3rem;
+    line-height: 1.35;
+}
+
+/* Content & Callout Cards */
+.section-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E8E2DA;
+    border-left: 4px solid #7C3AED;
+    border-radius: 16px;
+    padding: 1.05rem 1.2rem;
+    box-shadow: 0 6px 20px rgba(31, 27, 46, 0.05);
+    margin-bottom: 0.9rem;
+}
+
+.section-card h4 {
+    color: #1F1B2E;
+    font-size: 0.98rem;
+    font-weight: 700;
+    margin: 0 0 0.42rem 0;
+}
+
+.insight-callout {
+    background-color: #FFFFFF;
+    border: 1px solid #E8E2DA;
+    border-left: 5px solid #7C3AED;
+    border-radius: 14px;
+    padding: 0.85rem 1.1rem;
+    margin: 0.45rem 0 0.9rem 0;
+    box-shadow: 0 4px 14px rgba(31, 27, 46, 0.04);
+}
+
+.insight-callout.tone-warn {
+    border-left-color: #F97316;
+    background-color: #FFF9F3;
+}
+
+.insight-callout.tone-success {
+    border-left-color: #7C3AED;
+    background-color: #FAF7FF;
+}
+
+.insight-callout-title {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: #1F1B2E;
+    margin-bottom: 0.22rem;
+}
+
+.insight-callout-body {
+    font-size: 0.82rem;
+    color: #272338;
+    line-height: 1.5;
+}
+
+/* Sidebar Source Status Box */
+.sidebar-source-box {
+    background-color: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(250, 247, 242, 0.16);
+    border-left: 4px solid #F97316;
+    border-radius: 12px;
+    padding: 0.72rem 0.85rem;
+    font-size: 0.76rem;
+    line-height: 1.5;
+    margin-top: 0.45rem;
+    color: #E4DFF5;
+}
+
+.sidebar-source-box strong {
+    color: #FFFFFF;
+}
+
+/* Charts & Dataframes */
+[data-testid="stPlotlyChart"] {
+    background-color: #FFFFFF;
+    border: 1px solid #E8E2DA;
+    border-radius: 16px;
+    padding: 0.45rem 0.55rem 0.25rem 0.55rem;
+    box-shadow: 0 6px 20px rgba(31, 27, 46, 0.05);
+    margin-bottom: 0.6rem;
+}
+
+[data-testid="stDataFrame"] {
+    background-color: #FFFFFF;
+    border: 1px solid #E8E2DA;
+    border-radius: 14px;
+    padding: 0.25rem;
+    box-shadow: 0 4px 14px rgba(31, 27, 46, 0.04);
+}
+
+@media (max-width: 768px) {
+    .block-container {
+        padding-top: 0.9rem;
+        padding-left: 0.85rem;
+        padding-right: 0.85rem;
+    }
+    .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .kpi-grid {
+        grid-template-columns: 1fr;
+    }
+}
